@@ -43,4 +43,28 @@ class Book:
             "isborrowed": self.isborrowed,
             "borrowed_by": self.borrowed_by
         }
-    
+class Novel(Book):
+    def __init__(self, title: str, author: str, publication_year: int, 
+                 isborrowed: bool, borrowed_by: str = None, genre: str = None):
+        super().__init__(title, author, publication_year, isborrowed, borrowed_by)
+        self.genre = genre
+    def show_info(self):
+        super().show_info()
+        print(f"Genre: {self.genre}")
+    def to_dict(self):
+        data = super().to_dict()
+        data["genre"] = self.genre
+        return data
+class Magazine(Book):
+    def __init__(self, title: str, author: str, publication_year: int, 
+                 isborrowed: bool, borrowed_by: str = None, 
+                 issue: int = None):
+        super().__init__(title, author, publication_year, isborrowed, borrowed_by)
+        self.issue = issue
+    def show_info(self):
+        super().show_info()
+        print(f"Issue Number: {self.issue}")
+    def to_dict(self):
+        data = super().to_dict()
+        data["issue"] = self.issue
+        return data

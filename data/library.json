@@ -1,0 +1,42 @@
+{
+    "name": "Team 3 Library",
+    "books": [
+        {
+            "title": "The Hobbit",
+            "author": "J.R.R. Tolkien",
+            "publication_year": 1937,
+            "is_borrowed": false,
+            "borrowed_by": null
+        },
+        {
+            "title": "1984",
+            "author": "George Orwell",
+            "publication_year": 1949,
+            "is_borrowed": true,
+            "borrowed_by": "Ali",
+            "genre": "Dystopian"
+        },
+        {
+            "title": "National Geographic",
+            "author": "Editorial Team",
+            "publication_year": 2026,
+            "is_borrowed": false,
+            "borrowed_by": null,
+            "issue": "December 2026"
+        }
+    ],
+    "users": [
+        {
+            "name": "Ali",
+            "password": "1234",
+            "borrowed_books": [
+                "1984"
+            ]
+        },
+        {
+            "name": "Mehmet",
+            "password": "5678",
+            "borrowed_books": []
+        }
+    ]
+}

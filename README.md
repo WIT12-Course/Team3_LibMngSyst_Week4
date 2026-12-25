@@ -171,16 +171,26 @@ python -m unittest discover -s tests -v
 - Unauthorized return prevention
 - Novel and Magazine information
 - Same-title book borrowing conflicts
+- Book serialization using `to_dict()`.
+- Novel serialization including genre information.
+- Magazine serialization including issue information.
+- User serialization using `to_dict()`.
+- User deserialization using `from_dict()`.
+- Borrowed book and user data consistency during serialization.
+All six serialization and deserialization tests passed successfully.
+
+JSON file persistence, data restoration, and end-to-end testing
+are pending until the storage and CLI implementations are available.
 
 ### Current Test Results
 
-| Result | Count |
-|--------|------:|
-| Total Tests | 20 |
-| Passed | 18 |
+| Metric | Result |
+|---|---:|
+| Total Tests | 26 |
+| Passed | 24 |
 | Failed | 2 |
-| Errors | 0 |
-| Pass Rate | 90% |
+| Skipped | 0 |
+| Success Rate | 92.31% |
 
 These results represent the current integration testing
 snapshot and will be updated after further integration.

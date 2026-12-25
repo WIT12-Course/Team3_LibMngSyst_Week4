@@ -186,5 +186,83 @@ class TestLibrary(unittest.TestCase): #Test sınıfını oluşturur.
         self.assertTrue(another_book.is_borrowed)
         self.assertEqual(len(self.user.borrowed_books), 2)
 
+    def test_book_serialization(self):
+        expected = {
+            "title": "1984",
+            "author": "George Orwell",
+            "publication_year": 1949,
+            "is_borrowed": False,
+            "borrowed_by": None
+        }
+
+        self.assertEqual(self.book.to_dict(), expected)
+
+    def test_novel_serialization(self):
+        novel = Novel(
+            "1984", "George Orwell", 1949,
+            False, None, "Dystopian"
+        )
+
+        expected = {
+            "title": "1984",
+            "author": "George Orwell",
+            "publication_year": 1949,
+            "is_borrowed": False,
+            "borrowed_by": None,
+            "genre": "Dystopian"
+        }
+
+        self.assertEqual(novel.to_dict(), expected)
+
+    def test_magazine_serialization(self):
+        magazine = Magazine(
+            "National Geographic", "Editorial Team",
+            2026, False, None, "December 2026"
+        )
+
+        expected = {
+            "title": "National Geographic",
+            "author": "Editorial Team",
+            "publication_year": 2026,
+            "is_borrowed": False,
+            "borrowed_by": None,
+            "issue": "December 2026"
+        }
+
+        self.assertEqual(magazine.to_dict(), expected)
+
+    def test_user_serialization(self):
+        expected = {
+            "name": "Ali",
+            "password": "1234",
+            "borrowed_books": []
+        }
+
+        self.assertEqual(self.user.to_dict(), expected)
+
+    def test_user_deserialization(self):
+        data = {
+            "name": "Ali",
+            "password": "1234",
+            "borrowed_books": ["1984"]
+        }
+
+        user = User.from_dict(data)
+
+        self.assertIsInstance(user, User)
+        self.assertEqual(user.name, "Ali")
+        self.assertEqual(user.password, "1234")
+        self.assertEqual(user.borrowed_books, ["1984"])
+
+    def test_borrowed_book_serialization(self):
+        self.assertTrue(self.user.borrow_book(self.book))
+
+        book_data = self.book.to_dict()
+        user_data = self.user.to_dict()
+
+        self.assertTrue(book_data["is_borrowed"])
+        self.assertEqual(book_data["borrowed_by"], "Ali")
+        self.assertEqual(user_data["borrowed_books"], ["1984"])
+
 if __name__ == "__main__":
     unittest.main() #Dosya doğrudan çalıştırıldığında testleri başlatır.

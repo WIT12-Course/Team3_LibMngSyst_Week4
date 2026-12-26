@@ -125,3 +125,21 @@ class Magazine(Book):
         data = super().to_dict()
         data["issue"] = self.issue
         return data
+
+
+def seed_books() -> list[Book]:
+    """Create the initial set of books for a new library."""
+    return [
+        Book("The Hobbit", "J.R.R. Tolkien", 1937),
+        Book("Pride and Prejudice", "Jane Austen", 1813),
+        Book("The Great Gatsby", "F. Scott Fitzgerald", 1925),
+        Book("Frankenstein", "Mary Shelley", 1818),
+        Novel("1984", "George Orwell", 1949, genre="Dystopian"),
+        Novel("Dune", "Frank Herbert", 1965, genre="Science Fiction"),
+        Novel("Jane Eyre", "Charlotte Bronte", 1847, genre="Gothic"),
+        Novel("The Moonstone", "Wilkie Collins", 1868, genre="Mystery"),
+        Magazine("Science Weekly", "Science Weekly Editors", 2026, issue="January 2026"),
+        Magazine("History Today", "History Today Editors", 2026, issue="February 2026"),
+        Magazine("Nature Review", "Nature Review Editors", 2026, issue="March 2026"),
+        Magazine("Travel World", "Travel World Editors", 2026, issue="April 2026"),
+    ]

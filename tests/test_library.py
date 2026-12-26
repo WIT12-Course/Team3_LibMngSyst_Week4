@@ -112,7 +112,9 @@ class TestLibrary(unittest.TestCase): #Test sınıfını oluşturur.
         self.assertTrue(result)
         self.assertTrue(self.book.is_borrowed)
         self.assertEqual(self.book.borrowed_by, "Ali")
-        self.assertIn("1984", self.user.borrowed_books)
+        self.assertIn(
+            {"title": "1984", "author": "George Orwell"},
+            self.user.borrowed_books)
 
     def test_double_borrowing(self):
         another_user = User("Mehmet", "5678")
@@ -123,7 +125,9 @@ class TestLibrary(unittest.TestCase): #Test sınıfını oluşturur.
         self.assertFalse(result)
         self.assertTrue(self.book.is_borrowed)
         self.assertEqual(self.book.borrowed_by, "Ali")
-        self.assertEqual(self.user.borrowed_books, ["1984"])
+        self.assertEqual(
+            self.user.borrowed_books,
+            [{"title": "1984", "author": "George Orwell"}])
         self.assertEqual(another_user.borrowed_books, [])
 
     def test_return_book(self):
@@ -145,7 +149,9 @@ class TestLibrary(unittest.TestCase): #Test sınıfını oluşturur.
         self.assertFalse(result)
         self.assertTrue(self.book.is_borrowed)
         self.assertEqual(self.book.borrowed_by, "Ali")
-        self.assertEqual(self.user.borrowed_books, ["1984"])
+        self.assertEqual(
+            self.user.borrowed_books,
+            [{"title": "1984", "author": "George Orwell"}])
         self.assertEqual(another_user.borrowed_books, [])
 
     def test_novel_information(self):
@@ -244,7 +250,8 @@ class TestLibrary(unittest.TestCase): #Test sınıfını oluşturur.
         data = {
             "name": "Ali",
             "password": "1234",
-            "borrowed_books": ["1984"]
+            "borrowed_books": [
+                {"title": "1984", "author": "George Orwell"}]
         }
 
         user = User.from_dict(data)
@@ -252,7 +259,9 @@ class TestLibrary(unittest.TestCase): #Test sınıfını oluşturur.
         self.assertIsInstance(user, User)
         self.assertEqual(user.name, "Ali")
         self.assertEqual(user.password, "1234")
-        self.assertEqual(user.borrowed_books, ["1984"])
+        self.assertEqual(
+            user.borrowed_books,
+            [{"title": "1984", "author": "George Orwell"}])
 
     def test_borrowed_book_serialization(self):
         self.assertTrue(self.user.borrow_book(self.book))
@@ -262,7 +271,9 @@ class TestLibrary(unittest.TestCase): #Test sınıfını oluşturur.
 
         self.assertTrue(book_data["is_borrowed"])
         self.assertEqual(book_data["borrowed_by"], "Ali")
-        self.assertEqual(user_data["borrowed_books"], ["1984"])
+        self.assertEqual(
+            user_data["borrowed_books"],
+            [{"title": "1984", "author": "George Orwell"}])
 
 if __name__ == "__main__":
     unittest.main() #Dosya doğrudan çalıştırıldığında testleri başlatır.

@@ -1,51 +1,57 @@
-# Library Management System – Team 3
+# Library Management System - Team 3
 
 ## Project Overview
 
-The Library Management System is a Python-based group project
-developed as part of the Week 4 Python module.
+The Library Management System is a Python-based group project developed as part of the Week 4 Python module.
 
-The project demonstrates Object-Oriented Programming (OOP),
-team collaboration, version control, automated testing,
-and JSON-based data persistence.
+The project demonstrates Object-Oriented Programming (OOP), software testing, JSON-based data persistence, version control, documentation, and team collaboration.
 
 ## Features
 
-### Implemented Features
+### Implemented and Verified Features
 
-- Add books and users.
-- Prevent duplicate book and user registration.
-- Authenticate users with a username and password.
-- Search for books and users.
-- Borrow and return books.
-- Prevent double borrowing.
-- Track borrowed books.
-- Support Book, Novel, and Magazine classes.
-- Convert model data into dictionaries.
-
-### Persistence
-
-- Save and load books, users, and borrowing relationships using JSON.
-- Restore saved books, users, and borrowing states when the program starts.
-- Save changes after registration, borrowing, returning, and on exit.
+- Book and user registration.
+- Duplicate book and user prevention.
+- Username and password authentication.
+- Book and user search.
+- Book borrowing and returning.
+- Double borrowing prevention.
+- Unauthorized return prevention.
+- Borrowed book tracking.
+- Book, Novel, and Magazine models.
+- Model serialization and deserialization.
+- JSON data saving and loading.
+- Restoration of borrowing relationships.
+- Legacy JSON compatibility for tested scenarios.
+- Automatic initial inventory generation with 12 books.
+- Missing JSON file and directory handling.
+- Command-line interface and Storage integration.
+- Automatic saving after registration, borrowing, returning, and on exit.
+- Borrowed book display through the CLI.
+- Save and exit functionality.
+- Automated unit, integration, regression, and end-to-end testing.
 
 ## Project Structure
 
 ```text
 Team3_LibMngSyst_Week4/
-├── models/
-│   ├── book.py
-│   └── user.py
-├── data/
-│   └── library.json
-├── tests/
-│   └── test_library.py
-├── library.py
-├── storage.py
-├── main.py
-├── first.py
-├── .gitignore
-└── README.md
+|-- models/
+|   |-- book.py
+|   `-- user.py
+|-- data/
+|   `-- library.json
+|-- tests/
+|   |-- test_library.py
+|   |-- test_storage.py
+|   |-- test_user.py
+|   |-- test_legacy.py
+|   |-- test_seed_books.py
+|   `-- test_startup.py
+|-- library.py
+|-- storage.py
+|-- main.py
+|-- .gitignore
+`-- README.md
 ```
 
 ## Object-Oriented Programming
@@ -56,15 +62,16 @@ The project applies the following OOP concepts:
 - Constructors
 - Instance attributes
 - Instance methods
+- Encapsulation
 - Inheritance
+- Polymorphism
 - Method overriding
-- The super() function
+- The `super()` function
 - Object interaction
 
 ### Book Class
 
-Represents a library book and manages its information,
-borrowing status, and return operations.
+Represents a library book and manages its information, borrowing status, borrower information, and return operations.
 
 ### Novel Class
 
@@ -76,23 +83,30 @@ Inherits from Book and includes an issue attribute.
 
 ### User Class
 
-Represents a library user and manages authentication,
-borrowed books, and return operations.
+Represents a library user and manages authentication, borrowed books, ownership validation, serialization, and return operations.
 
 ### Library Class
 
-Manages books, users, registration, authentication,
-and search operations.
+Manages books, users, registration, authentication, search operations, and book information display.
+
+### Storage Class
+
+Manages JSON-based data persistence, model reconstruction, initial inventory creation, missing directory handling, and legacy borrowed-book data normalization.
+
+### Command-Line Interface
+
+Provides an interactive interface for user registration, authentication, book listing, borrowing, returning, borrowed book tracking, and saving library data.
 
 ## Installation
 
-Requirements:
+### Requirements
 
-- Python 3
+- Python 3.10 or later (expected compatibility)
 - Git
 
-The currently implemented modules and automated tests
-use Python's standard library.
+The project uses Python's standard library. No external Python packages are required.
+
+Testing was performed using Python 3.15. Compatibility with earlier Python versions has not been independently verified.
 
 Clone the repository:
 
@@ -103,33 +117,85 @@ cd Team3_LibMngSyst_Week4
 
 ## Usage
 
-Run the command-line interface from the project root:
+Start the command-line application from the project root:
 
 ```bash
 python main.py
 ```
 
-After login, the user menu supports listing all books, borrowing a book,
-returning a book, viewing the current user's borrowed books, and saving
-before exiting.
+### Authentication Menu
+
+```text
+1. Login
+2. Register
+3. Exit
+```
+
+New users can create an account before logging in.
+
+### User Menu
+
+```text
+1 - List all books
+2 - Borrow a book
+3 - Return a book
+4 - Show my borrowed books
+5 - Save and exit
+```
+
+Books can be borrowed and returned by entering their titles.
+
+Library changes are automatically saved after successful registration, borrowing, returning, and application exit.
+
+Saved users, books, and borrowing relationships are restored when the application restarts.
+
+## Initial Book Inventory
+
+The `seed_books()` function generates the following initial inventory:
+
+| Book Type | Quantity |
+|---|---:|
+| Book | 4 |
+| Novel | 4 |
+| Magazine | 4 |
+| **Total** | **12** |
+
+All newly generated books are initially available for borrowing.
+
+If the JSON file does not exist, the application creates an initial library containing 12 books and saves it.
+
+Existing library data is loaded instead of generating another inventory.
+
+Inventory generation, object independence, duplicate prevention, JSON compatibility, and first-startup functionality have been tested successfully.
 
 ## JSON Data Persistence
 
-The sample JSON file is located at:
+The library data file is located at:
 
 ```text
 data/library.json
 ```
 
-The file contains:
+The JSON structure contains library information, book records, user records, borrowing status, and relationships between books and users.
 
-- Library information
-- Book records
-- Novel records
-- Magazine records
-- User records
-- Borrowing status
-- Borrowed book relationships
+Borrowed books are represented using title and author information.
+
+Example:
+
+```json
+{
+    "name": "DemoUser",
+    "password": "1234",
+    "borrowed_books": [
+        {
+            "title": "1984",
+            "author": "George Orwell"
+        }
+    ]
+}
+```
+
+The combination of title and author allows the User model to distinguish books with identical titles and different authors.
 
 Validate the JSON file:
 
@@ -137,111 +203,254 @@ Validate the JSON file:
 python -m json.tool data/library.json
 ```
 
-The application loads this file at startup and saves library changes
-after user registration, borrowing, returning, and when exiting.
+The included sample data contains 12 books and one demonstration user.
 
-Sample usernames and passwords are fictional test data.
-Plaintext passwords are used for educational purposes
-and are not suitable for production systems.
+Demo credentials:
+
+- Username: `a`
+- Password: `a`
+
+The demonstration user has borrowed Travel World.
+
+JSON serialization, deserialization, data restoration, missing file handling, missing directory handling, and tested legacy compatibility scenarios have been verified on the integrated testing branch.
+
+Sample usernames and passwords are demonstration data.
+
+Plaintext passwords are used for educational purposes and are not suitable for production systems.
 
 ## Automated Testing
 
-The project uses Python's built-in unittest framework.
+The project uses Python's built-in `unittest` framework.
 
-Test file:
-
-```text
-tests/test_library.py
-```
-
-Run the automated tests from the project root:
+Run all automated tests from the project root:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-### Test Coverage
+Run the tests with reduced output:
 
-- Library initialization
-- Book registration
-- Duplicate book prevention
-- User registration
-- Duplicate user prevention
-- Valid and invalid login
-- Book and user search
-- Book information display
-- Borrowing and returning books
-- Double borrowing prevention
-- Unauthorized return prevention
-- Novel and Magazine information
-- Same-title book borrowing conflicts
-- Book serialization using `to_dict()`.
-- Novel serialization including genre information.
-- Magazine serialization including issue information.
-- User serialization using `to_dict()`.
-- User deserialization using `from_dict()`.
-- Borrowed book and user data consistency during serialization.
-All six serialization and deserialization tests passed successfully.
+```bash
+python -m unittest discover -s tests -q
+```
 
-### Current Test Results
+### Automated Test Suite
+
+| Test File | Tests | Passed | Failed |
+|---|---:|---:|---:|
+| test_library.py | 26 | 26 | 0 |
+| test_storage.py | 17 | 17 | 0 |
+| test_user.py | 6 | 6 | 0 |
+| test_legacy.py | 9 | 9 | 0 |
+| test_seed_books.py | 11 | 11 | 0 |
+| test_startup.py | 10 | 10 | 0 |
+| **Total** | **79** | **79** | **0** |
+
+### Tested Scenarios
+
+#### Library and Models
+
+- Library initialization.
+- Book and user registration.
+- Duplicate prevention.
+- Authentication.
+- Book and user search.
+- Book information display.
+- Borrowing and returning.
+- Unauthorized return prevention.
+- Serialization and deserialization.
+- Same-title books with different authors.
+
+#### Storage
+
+- JSON file creation.
+- JSON saving and loading.
+- Library data restoration.
+- Book subclass reconstruction.
+- User credential restoration.
+- Borrowing relationship persistence.
+- Empty library persistence.
+- Invalid JSON handling.
+- Invalid data structure handling.
+- Unicode compatibility.
+- Legacy data conversion.
+
+#### User Model
+
+- Ownership protection.
+- Legacy book returns.
+- Unauthorized legacy returns.
+- Borrowed book listing.
+- Backward-compatible method aliases.
+- Borrowed list protection.
+
+#### Legacy Integration
+
+- Loading legacy JSON records.
+- Same-title books with different authors.
+- Ownership validation.
+- Correct book returns.
+- Saving and reloading updated borrowing information.
+
+#### Initial Inventory
+
+- Inventory size.
+- Book, Novel, and Magazine distribution.
+- Initial borrowing status.
+- Duplicate detection.
+- Genre and issue information.
+- JSON save/load compatibility.
+- Independent object creation.
+
+#### Application Startup
+
+- Missing JSON file creation.
+- Initial book count.
+- Initial empty user list.
+- Initial book availability.
+- Duplicate prevention after reloading.
+- Existing JSON preservation.
+- Missing directory creation.
+- JSON saving in a new directory.
+- Saved JSON restoration.
+- Complete first-startup functionality.
+
+## End-to-End Testing
+
+The actual command-line application was tested in an isolated temporary directory using three separate application sessions.
+
+The original repository data was not modified during these tests.
+
+### End-to-End Test Results
+
+| Test ID | Test Scenario | Result |
+|---|---|---|
+| E2E-01 | First startup and creation of 12 books | PASS |
+| E2E-02 | User registration | PASS |
+| E2E-03 | User login | PASS |
+| E2E-04 | List all books | PASS |
+| E2E-05 | Borrow a book | PASS |
+| E2E-06 | Show borrowed books | PASS |
+| E2E-07 | Save and exit | PASS |
+| E2E-08 | Restart and restore borrowing | PASS |
+| E2E-09 | Return a book | PASS |
+| E2E-10 | Returned book persistence | PASS |
+
+All 10 end-to-end checks passed successfully.
+
+These checks were executed separately from the automated unittest suite using a temporary subprocess-based test script.
+
+## Final Testing Summary
+
+| Test Category | Total | Passed | Failed |
+|---|---:|---:|---:|
+| Automated tests | 79 | 79 | 0 |
+| End-to-end checks | 10 | 10 | 0 |
+| **Total** | **89** | **89** | **0** |
+
+### Latest Regression Test Results
 
 | Metric | Result |
 |---|---:|
-| Total Tests | 26 |
-| Passed | 24 |
-| Failed | 2 |
+| Automated Tests | 79 |
+| Passed | 79 |
+| Failed | 0 |
+| Errors | 0 |
 | Skipped | 0 |
-| Success Rate | 92.31% |
+| Success Rate | 100% |
+| Execution Time | 0.106 seconds |
+| Test Date | 26 December 2026 |
 
-These results represent the current integration testing
-snapshot and will be updated after further integration.
+All executed automated tests and end-to-end checks passed on the integrated testing branch.
 
-JSON persistence and end-to-end tests are pending.
+Some scenarios overlap between test categories.
 
-## Known Issues
+A 100% test pass rate does not represent 100% code coverage or guarantee that the application is free of defects.
+
+## Bug Tracking
 
 | Bug ID | Description | Status |
-|--------|-------------|--------|
+|---|---|---|
 | BUG-001 | Book AttributeError | Closed |
-| BUG-002 | User Password AttributeError | Closed |
-| BUG-003 | Book information is not displayed | Open |
-| BUG-004 | Same-title book borrowing conflict | Open |
+| BUG-002 | User password AttributeError | Closed |
+| BUG-003 | Book information display issue | Closed |
+| BUG-004 | Same-title book borrowing conflict | Closed - Model Level |
+| BUG-005 | Legacy JSON borrowing compatibility | Closed |
+| BUG-006 | Missing JSON file handling | Verified - Pending Merge |
+| BUG-007 | Missing data directory handling | Verified - Pending Merge |
 
-BUG-004 requires team agreement on how books with
-identical titles should be identified.
+Resolved issues are retained in the test suite where applicable to prevent regressions.
 
-Known failing tests are retained to support regression
-testing and verification of future bug fixes.
+BUG-004 has been resolved at the model level. Title-only CLI searches may remain ambiguous when multiple books share the same title.
+
+BUG-005 has been verified through User model and Storage integration tests.
+
+BUG-006 and BUG-007 have been addressed and verified on the integrated testing branch. Their final closure requires review and merging into the main branch.
+
+## Known Limitations
+
+- Passwords are stored as plaintext for educational purposes.
+- Title-only CLI book selection may be ambiguous when books share the same title.
+- Initial inventory initialization logic exists in both the CLI and Storage layers.
+- JSON saving is not atomic.
+- Graceful CLI error handling for corrupted JSON and storage failures is limited.
+- Automated code coverage has not been measured.
+- End-to-end checks are not currently included in the repository's unittest suite.
+- Compatibility with earlier supported Python versions has not been independently verified.
 
 ## Team Responsibilities
 
 | Team Member | Responsibility |
-|-------------|----------------|
-| Fevzi | Book, Novel and Magazine models |
-| Sinan | User model |
-| Güven | Library core |
+|---|---|
+| Fevzi | Book models, initial inventory, additional Storage and CLI integration |
+| Sinan | User model, ownership validation and legacy compatibility |
+| Güven | Library core, authentication and search |
 | Canan | JSON persistence |
 | Nur | Command-line interface |
-| Testing and Documentation | Integration tests, sample JSON, README and final verification |
+| Mustafa | Automated testing, integration testing, regression testing, startup fixes, sample JSON, documentation and final verification |
 
 ## Git Workflow
 
 Each team member works on a dedicated branch.
 
-Changes are submitted through pull requests and reviewed
-before merging into the main branch.
+Changes are submitted through pull requests and reviewed before merging into the main branch.
 
 Direct changes to the main branch should be avoided.
 
+The testing workflow includes:
+
+1. Code review.
+2. Isolated branch testing.
+3. Functional testing.
+4. Bug retesting.
+5. Integration testing.
+6. Regression testing.
+7. End-to-end testing.
+8. Final documentation and submission verification.
+
 ## Project Status
 
-The project is currently in the integration and testing phase.
+**Current status: Final Testing Completed - Pending Review and Merge**
 
-Final storage integration, command-line integration,
-bug fixes, and end-to-end testing are pending.
+| Activity | Status |
+|---|---|
+| Model development and testing | Completed |
+| JSON persistence testing | Completed |
+| Legacy integration testing | Completed for tested scenarios |
+| Initial inventory testing | Completed |
+| Startup testing | Completed |
+| CLI integration testing | Completed |
+| Automated regression testing | 79/79 passed |
+| End-to-end testing | 10/10 passed |
+| Final documentation | Prepared |
+| Peer review | Pending |
+| Final merge | Pending |
+| Final submission verification | Pending |
+
+The core project requirements have been implemented and successfully tested on the integrated testing branch.
+
+Final release requires peer review, merging the remaining changes, and verification of the main branch.
 
 ## Educational Purpose
 
-This project was developed to improve Python programming,
-Object-Oriented Programming, software testing,
-documentation, Git, GitHub, and teamwork skills.
+This project was developed to improve Python programming, Object-Oriented Programming, software testing, debugging, JSON data persistence, documentation, Git, GitHub, and teamwork skills.

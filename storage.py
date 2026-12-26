@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import Any
 
 from library import Library
-from models.book import Book
+from models.book import Book, seed_books
 from models.user import User
 
 
@@ -18,6 +18,12 @@ class Storage:
         )
 
     def load_library(self) -> Library:
+        if not self.file_path.exists():
+            library = Library("My Library")
+            library.books.extend(seed_books())
+            self.save_library(library)
+            return library
+
         with self.file_path.open("r", encoding="utf-8") as file:
             data: Any = json.load(file)
 
@@ -55,6 +61,8 @@ class Storage:
             "books": [book.to_dict() for book in library.books],
             "users": [user.to_dict() for user in library.users],
         }
+        self.file_path.parent.mkdir(parents=True, exist_ok=True)
+        
         with self.file_path.open("w", encoding="utf-8") as file:
             json.dump(data, file, ensure_ascii=False, indent=4)
             file.write("\n")

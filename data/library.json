@@ -1,5 +1,5 @@
 {
-    "name": "Team 3 Library",
+    "name": "My Library",
     "books": [
         {
             "title": "The Hobbit",
@@ -9,34 +9,101 @@
             "borrowed_by": null
         },
         {
+            "title": "Pride and Prejudice",
+            "author": "Jane Austen",
+            "publication_year": 1813,
+            "is_borrowed": false,
+            "borrowed_by": null
+        },
+        {
+            "title": "The Great Gatsby",
+            "author": "F. Scott Fitzgerald",
+            "publication_year": 1925,
+            "is_borrowed": false,
+            "borrowed_by": null
+        },
+        {
+            "title": "Frankenstein",
+            "author": "Mary Shelley",
+            "publication_year": 1818,
+            "is_borrowed": false,
+            "borrowed_by": null
+        },
+        {
             "title": "1984",
             "author": "George Orwell",
             "publication_year": 1949,
-            "is_borrowed": true,
-            "borrowed_by": "Ali",
+            "is_borrowed": false,
+            "borrowed_by": null,
             "genre": "Dystopian"
         },
         {
-            "title": "National Geographic",
-            "author": "Editorial Team",
+            "title": "Dune",
+            "author": "Frank Herbert",
+            "publication_year": 1965,
+            "is_borrowed": false,
+            "borrowed_by": null,
+            "genre": "Science Fiction"
+        },
+        {
+            "title": "Jane Eyre",
+            "author": "Charlotte Bronte",
+            "publication_year": 1847,
+            "is_borrowed": false,
+            "borrowed_by": null,
+            "genre": "Gothic"
+        },
+        {
+            "title": "The Moonstone",
+            "author": "Wilkie Collins",
+            "publication_year": 1868,
+            "is_borrowed": false,
+            "borrowed_by": null,
+            "genre": "Mystery"
+        },
+        {
+            "title": "Science Weekly",
+            "author": "Science Weekly Editors",
             "publication_year": 2026,
             "is_borrowed": false,
             "borrowed_by": null,
-            "issue": "December 2026"
+            "issue": "January 2026"
+        },
+        {
+            "title": "History Today",
+            "author": "History Today Editors",
+            "publication_year": 2026,
+            "is_borrowed": false,
+            "borrowed_by": null,
+            "issue": "February 2026"
+        },
+        {
+            "title": "Nature Review",
+            "author": "Nature Review Editors",
+            "publication_year": 2026,
+            "is_borrowed": false,
+            "borrowed_by": null,
+            "issue": "March 2026"
+        },
+        {
+            "title": "Travel World",
+            "author": "Travel World Editors",
+            "publication_year": 2026,
+            "is_borrowed": true,
+            "borrowed_by": "a",
+            "issue": "April 2026"
         }
     ],
     "users": [
         {
-            "name": "Ali",
-            "password": "1234",
+            "name": "a",
+            "password": "a",
             "borrowed_books": [
-                "1984"
+                {
+                    "title": "Travel World",
+                    "author": "Travel World Editors"
+                }
             ]
-        },
-        {
-            "name": "Mehmet",
-            "password": "5678",
-            "borrowed_books": []
         }
     ]
 }

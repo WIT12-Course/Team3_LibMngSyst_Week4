@@ -23,13 +23,11 @@ and JSON-based data persistence.
 - Support Book, Novel, and Magazine classes.
 - Convert model data into dictionaries.
 
-### Planned or Pending Verification
+### Persistence
 
-- Display all available and borrowed books correctly.
-- Save and load library data using JSON.
-- Restore relationships between books and users.
-- Provide a command-line interface.
-- Complete end-to-end testing.
+- Save and load books, users, and borrowing relationships using JSON.
+- Restore saved books, users, and borrowing states when the program starts.
+- Save changes after registration, borrowing, returning, and on exit.
 
 ## Project Structure
 
@@ -43,13 +41,12 @@ Team3_LibMngSyst_Week4/
 ├── tests/
 │   └── test_library.py
 ├── library.py
+├── storage.py
+├── main.py
 ├── first.py
 ├── .gitignore
 └── README.md
 ```
-
-The storage.py and main.py modules will be included
-after team integration.
 
 ## Object-Oriented Programming
 
@@ -106,8 +103,15 @@ cd Team3_LibMngSyst_Week4
 
 ## Usage
 
-The final command-line interface will be available
-after main.py has been integrated and verified.
+Run the command-line interface from the project root:
+
+```bash
+python main.py
+```
+
+After login, the user menu supports listing all books, borrowing a book,
+returning a book, viewing the current user's borrowed books, and saving
+before exiting.
 
 ## JSON Data Persistence
 
@@ -133,8 +137,8 @@ Validate the JSON file:
 python -m json.tool data/library.json
 ```
 
-The sample JSON file has passed syntax validation.
-Compatibility with the final storage module is pending.
+The application loads this file at startup and saves library changes
+after user registration, borrowing, returning, and when exiting.
 
 Sample usernames and passwords are fictional test data.
 Plaintext passwords are used for educational purposes
@@ -178,9 +182,6 @@ python -m unittest discover -s tests -v
 - User deserialization using `from_dict()`.
 - Borrowed book and user data consistency during serialization.
 All six serialization and deserialization tests passed successfully.
-
-JSON file persistence, data restoration, and end-to-end testing
-are pending until the storage and CLI implementations are available.
 
 ### Current Test Results
 

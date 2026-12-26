@@ -38,27 +38,29 @@ class Library:
 
     def show_all_books(self):
         for book in self.books:
-            book.show_info()
-
-
+            print(book.show_info())
 
     def login(self, name, password):
         for user in self.users:
-            if user.name == name and user.password == password:
+            if user.name == name and user.check_password(password):
                 return user
 
         return None
 
     def search_book(self, title):
+        title = title.strip().lower()
+
         for book in self.books:
-            if book.title == title:
+            if book.title.strip().lower() == title:
                 return book
 
         return None
 
     def search_user(self, name):
+        name = name.strip().lower()
+
         for user in self.users:
-            if user.name == name:
+            if user.name.strip().lower() == name:
                 return user
 
         return None

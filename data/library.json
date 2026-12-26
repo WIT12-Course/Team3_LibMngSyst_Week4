@@ -30,7 +30,10 @@
             "name": "Ali",
             "password": "1234",
             "borrowed_books": [
-                "1984"
+                {
+                    "title": "1984",
+                    "author": "George Orwell"
+                }
             ]
         },
         {

@@ -54,8 +54,13 @@ class TestLegacyIntegration(unittest.TestCase):
         self.storage = Storage(self.path)
         self.library = self.storage.load_library()
 
-        self.ali = self.library.search_user("Ali")
-        self.mehmet = self.library.search_user("Mehmet")
+        ali = self.library.search_user("Ali")
+        mehmet = self.library.search_user("Mehmet")
+        if ali is None or mehmet is None:
+            raise AssertionError("Expected both legacy test users to be loaded.")
+
+        self.ali = ali
+        self.mehmet = mehmet
 
         self.book_a = self.library.books[0]
         self.book_b = self.library.books[1]
